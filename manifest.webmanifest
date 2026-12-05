@@ -1,0 +1,19 @@
+{
+  "name": "Mi Planificación Semanal",
+  "short_name": "Mi Plan ✨",
+  "description": "Planificación semanal de estudio, prácticas y trabajo",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdfbf9",
+  "theme_color": "#fff1f2",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icono.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
