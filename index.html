@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mi Planificación ✨</title>
+    
+    <!-- PWA / App en pantalla de inicio -->
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Mi Plan ✨">
+    <meta name="theme-color" content="#fff1f2">
+    <link rel="icon" type="image/png" href="./icono.png">
+    <link rel="apple-touch-icon" href="./icono.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #fdfbf9;
+            --card-bg: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --accent-love: #f43f5e;
+            --accent-love-soft: #ffe4e6;
+            
+            /* Categorías */
+            --mates-bg: #ffedd5;
+            --mates-border: #fb923c;
+            --mates-text: #9a3412;
+
+            --bio-bg: #dcfce7;
+            --bio-border: #4ade80;
+            --bio-text: #166534;
+
+            --quim-bg: #fef3c7;
+            --quim-border: #fbbf24;
+            --quim-text: #92400e;
+
+            --practicas-bg: #e0f2fe;
+            --practicas-border: #38bdf8;
+            --practicas-text: #075985;
+
+            --clases-trabajo-bg: #f3e8ff;
+            --clases-trabajo-border: #c084fc;
+            --clases-trabajo-text: #6b21a8;
+
+            --descanso-bg: #f1f5f9;
+            --descanso-border: #cbd5e1;
+            --descanso-text: #475569;
+
+            --medico-bg: #fee2e2;
+            --medico-border: #f87171;
+            --medico-text: #991b1b;
+
+            --cruzado-bg: linear-gradient(135deg, #ffedd5 0%, #dcfce7 100%);
+            --cruzado-border: #10b981;
+            --cruzado-text: #065f46;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.5;
+            padding-bottom: 4rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 50%, #fce7f3 100%);
+            padding: 2rem 1.25rem 1.75rem;
+            text-align: center;
+            border-bottom: 1px solid #fecdd3;
+            position: relative;
+        }
+
+        .badge-week {
+            display: inline-block;
+            background: #ffffff;
+            color: var(--accent-love);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            box-shadow: 0 2px 8px rgba(244, 63, 94, 0.12);
+            margin-bottom: 0.65rem;
+        }
+
+        header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #881337;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.35rem;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            color: #9f1239;
+            opacity: 0.85;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* View Switcher */
+        .controls-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 1rem 0;
+        }
+
+        .view-toggle {
+            display: flex;
+            background: #f1f5f9;
+            padding: 0.3rem;
+            border-radius: 14px;
+            max-width: 360px;
+            margin: 0 auto 1rem;
+        }
+
+        .view-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 0.55rem 0.75rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            border-radius: 11px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .view-btn.active {
+            background: #ffffff;
+            color: var(--text-primary);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.45rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            color: var(--text-secondary);
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+        }
+
+        /* Day Selector Tabs (Mobile/Card View) */
+        .day-tabs {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 0.25rem 0.25rem 0.75rem;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            justify-content: flex-start;
+        }
+
+        @media (min-width: 768px) {
+            .day-tabs {
+                justify-content: center;
+            }
+        }
+
+        .day-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .day-tab {
+            flex: 0 0 auto;
+            min-width: 68px;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 0.6rem 0.75rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .day-tab .day-name {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 0.04em;
+        }
+
+        .day-tab .day-num {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-top: 0.1rem;
+        }
+
+        .day-tab.active {
+            background: var(--accent-love);
+            border-color: var(--accent-love);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(244, 63, 94, 0.25);
+        }
+
+        .day-tab.active .day-name,
+        .day-tab.active .day-num {
+            color: #ffffff;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .container.wide {
+            max-width: 1180px;
+        }
+
+        /* Love Banner Card */
+        .love-banner {
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+            border: 1px solid #fecdd3;
+            border-radius: 18px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            box-shadow: 0 4px 15px rgba(244, 63, 94, 0.06);
+        }
+
+        .love-banner-left h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #881337;
+        }
+
+        .love-pill {
+            background: var(--accent-love);
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            box-shadow: 0 3px 10px rgba(244, 63, 94, 0.28);
+            animation: pulseSoft 2.5s infinite;
+        }
+
+        @keyframes pulseSoft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        /* Timeline Cards */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .task-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1rem 1.15rem;
+            border-left: 5px solid #cbd5e1;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+            transition: transform 0.18s ease, opacity 0.2s ease;
+            position: relative;
+        }
+
+        .task-card.completed {
+            opacity: 0.6;
+        }
+
+        .task-card.completed .task-title {
+            text-decoration: line-through;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.35rem;
+            gap: 0.5rem;
+        }
+
+        .task-time {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .task-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            opacity: 0.85;
+        }
+
+        .task-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .task-desc {
+            font-size: 0.88rem;
+            color: #475569;
+            line-height: 1.45;
+        }
+
+        .check-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-size: 0.75rem;
+            color: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .task-card.completed .check-btn {
+            background: #10b981;
+            border-color: #10b981;
+            color: #fff;
+        }
+
+        /* Day Note */
+        .day-note {
+            margin-top: 1rem;
+            background: #fffbeb;
+            border: 1px dashed #fbbf24;
+            border-radius: 14px;
+            padding: 0.85rem 1rem;
+            font-size: 0.85rem;
+            color: #92400e;
+            display: flex;
+            gap: 0.6rem;
+            align-items: flex-start;
+        }
+
+        /* Category Styles */
+        .cat-mates { border-left-color: var(--mates-border); }
+        .cat-mates .task-time { background: var(--mates-bg); color: var(--mates-text); }
+        .cat-mates .task-tag { color: var(--mates-text); }
+
+        .cat-bio { border-left-color: var(--bio-border); }
+        .cat-bio .task-time { background: var(--bio-bg); color: var(--bio-text); }
+        .cat-bio .task-tag { color: var(--bio-text); }
+
+        .cat-quim { border-left-color: var(--quim-border); }
+        .cat-quim .task-time { background: var(--quim-bg); color: var(--quim-text); }
+        .cat-quim .task-tag { color: var(--quim-text); }
+
+        .cat-practicas { border-left-color: var(--practicas-border); }
+        .cat-practicas .task-time { background: var(--practicas-bg); color: var(--practicas-text); }
+        .cat-practicas .task-tag { color: var(--practicas-text); }
+
+        .cat-trabajo { border-left-color: var(--clases-trabajo-border); }
+        .cat-trabajo .task-time { background: var(--clases-trabajo-bg); color: var(--clases-trabajo-text); }
+        .cat-trabajo .task-tag { color: var(--clases-trabajo-text); }
+
+        .cat-descanso { border-left-color: var(--descanso-border); background: #f8fafc; }
+        .cat-descanso .task-time { background: var(--descanso-bg); color: var(--descanso-text); }
+        .cat-descanso .task-tag { color: var(--descanso-text); }
+
+        .cat-medico { border-left-color: var(--medico-border); }
+        .cat-medico .task-time { background: var(--medico-bg); color: var(--medico-text); }
+        .cat-medico .task-tag { color: var(--medico-text); }
+
+        .cat-cruzado { border-left-color: var(--cruzado-border); }
+        .cat-cruzado .task-time { background: var(--cruzado-bg); color: var(--cruzado-text); }
+        .cat-cruzado .task-tag { color: var(--cruzado-text); }
+
+        /* Grid / Full Week Table View */
+        .grid-wrapper {
+            display: none;
+            overflow-x: auto;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .grid-wrapper.active {
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            min-width: 960px;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+        }
+
+        th {
+            background: #fff1f2;
+            color: #881337;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            padding: 0.75rem 0.5rem;
+            border-bottom: 2px solid #fecdd3;
+            border-right: 1px solid #ffe4e6;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        th span {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: var(--accent-love);
+            margin-top: 2px;
+        }
+
+        td {
+            padding: 0.45rem 0.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            border-right: 1px solid #f1f5f9;
+            text-align: center;
+            font-weight: 500;
+            vertical-align: middle;
+        }
+
+        td.time-col {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: #475569;
+            background: #f8fafc;
+            white-space: nowrap;
+            position: sticky;
+            left: 0;
+            z-index: 1;
+        }
+
+        .cell-mates { background: var(--mates-bg); color: var(--mates-text); }
+        .cell-bio { background: var(--bio-bg); color: var(--bio-text); }
+        .cell-quim { background: var(--quim-bg); color: var(--quim-text); }
+        .cell-practicas { background: var(--practicas-bg); color: var(--practicas-text); }
+        .cell-trabajo { background: var(--clases-trabajo-bg); color: var(--clases-trabajo-text); }
+        .cell-descanso { background: #fefce8; color: #713f12; }
+        .cell-medico { background: var(--medico-bg); color: var(--medico-text); font-weight: 700; }
+        .cell-empty { background: #e2e8f0; }
+        .cell-cruzado { background: var(--cruzado-bg); color: var(--cruzado-text); font-weight: 600; }
+
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge-week">Semana del 7 al 13 de diciembre</div>
+    <h1>Tu Planificación Semanal ✨</h1>
+    <p>Paso a paso, sin agobios y a tu ritmo. ¡Tú puedes con todo!</p>
+</header>
+
+<div class="controls-container">
+    <div class="view-toggle">
+        <button class="view-btn active" id="btn-daily" onclick="switchView('daily')">📱 Vista por Días</button>
+        <button class="view-btn" id="btn-grid" onclick="switchView('grid')">📅 Cuadrante Completo</button>
+    </div>
+
+    <div class="legend">
+        <div class="legend-item"><span class="dot" style="background:#fb923c"></span>Mates</div>
+        <div class="legend-item"><span class="dot" style="background:#4ade80"></span>Biología</div>
+        <div class="legend-item"><span class="dot" style="background:#fbbf24"></span>Química</div>
+        <div class="legend-item"><span class="dot" style="background:#38bdf8"></span>Prácticas</div>
+        <div class="legend-item"><span class="dot" style="background:#c084fc"></span>Clases / Trabajo</div>
+        <div class="legend-item"><span class="dot" style="background:#f87171"></span>Oculista</div>
+    </div>
+
+    <div class="day-tabs" id="day-tabs"></div>
+</div>
+
+<div class="container" id="daily-container">
+    <div id="day-content"></div>
+</div>
+
+<div class="container wide">
+    <div class="grid-wrapper" id="grid-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Hora</th>
+                    <th>LUNES 7<span>TE AMO ❤️</span></th>
+                    <th>MARTES 8<span>TE SUPER AMO 💕</span></th>
+                    <th>MIÉRCOLES 9<span>TE HIPER AMO 💖</span></th>
+                    <th>JUEVES 10<span>TE MEGA AMO 💘</span></th>
+                    <th>VIERNES 11<span>TE SUPER HIPER AMO 💝</span></th>
+                    <th>SÁBADO 12<span>TE HIPER MEGA AMO 💓</span></th>
+                    <th>DOMINGO 13<span>TE SUPER HIPER MEGA AMO 💞</span></th>
+                </tr>
+            </thead>
+            <tbody id="grid-body"></tbody>
+        </table>
+    </div>
+</div>
+
+<footer>
+    Hecho con mucho cariño para ti ❤️ · Puedes ir marcando cada bloque cuando lo termines
+</footer>
+
+<script>
+    const scheduleData = [
+        {
+            id: "lunes",
+            short: "Lun",
+            num: "7",
+            title: "Lunes 7 de diciembre",
+            love: "TE AMO ❤️",
+            tasks: [
+                { time: "09:30 – 11:30", cat: "trabajo", tag: "Clases", title: "Clases de Matemáticas", desc: "Atender y coger buenos apuntes en clase." },
+                { time: "11:30 – 12:00", cat: "descanso", tag: "Descanso", title: "Descanso / Despejarse", desc: "Estira las piernas y desconecta un ratito." },
+                { time: "12:00 – 13:30", cat: "mates", tag: "Matemáticas", title: "Estudio Mates", desc: "Pasar en limpio lo de clase y empezar con calma los 1489351216814230381 ejercicios de mi puto padre." },
+                { time: "13:30 – 16:00", cat: "descanso", tag: "Comida", title: "Guisito y descanso", desc: "A comer rico y recargar pilas." },
+                { time: "16:00 – 17:30", cat: "mates", tag: "Matemáticas", title: "Estudio Mates", desc: "Continuar con los ejercicios paso a paso." },
+                { time: "17:30 – 18:00", cat: "descanso", tag: "Descanso", title: "Merienda / Descanso obligatorio", desc: "Prohibido estudiar en este ratito." },
+                { time: "18:00 – 19:15", cat: "bio", tag: "Biología", title: "Estudio Biología: Toma de contacto", desc: "Primera toma de contacto con el Tema 1 (lectura por encima y subrayar las cosas importantes para ir tomando contacto)." },
+                { time: "19:15 en adelante", cat: "descanso", tag: "Libre", title: "Tiempo Libre", desc: "Disfruta del resto de la tarde-noche." }
+            ]
+        },
+        {
+            id: "martes",
+            short: "Mar",
+            num: "8",
+            title: "Martes 8 de diciembre",
+            love: "TE SUPER AMO 💕",
+            tasks: [
+                { time: "09:30 – 11:30", cat: "bio", tag: "Biología", title: "Estudio Biología: Lectura profunda", desc: "Lectura profunda del Tema 1 y haz algunos esquemas con palabras sencillas." },
+                { time: "11:30 – 12:00", cat: "descanso", tag: "Descanso", title: "Descanso", desc: "Pausa breve para despejar la mente." },
+                { time: "12:00 – 13:30", cat: "quim", tag: "Química", title: "Estudio Química", desc: "Empezar los ejercicios de María José." },
+                { time: "13:30 – 16:00", cat: "descanso", tag: "Comida", title: "Comida y descanso", desc: "Descanso merecido al mediodía." },
+                { time: "16:00 – 17:45", cat: "bio", tag: "Biología", title: "Estudio Biología: Memorización", desc: "Memorizar por bloques pequeños y repasa en voz alta los esquemas de por la mañana." },
+                { time: "17:45 – 18:15", cat: "descanso", tag: "Descanso", title: "Merienda / Descanso", desc: "Merienda obligatoria y desconexión." },
+                { time: "18:15 – 19:30", cat: "quim", tag: "Química", title: "Estudio Química", desc: "Continuar ejercicios de María José y anotar dudas para la clase del miércoles." },
+                { time: "19:30 – 20:00", cat: "mates", tag: "Matemáticas", title: "Repaso corto Mates", desc: "Rehacer 2 o 3 ejercicios claves de ayer o hacer algunos si te quedan." },
+                { time: "20:00 en adelante", cat: "descanso", tag: "Libre", title: "Tiempo Libre", desc: "Tarde-noche libre." }
+            ]
+        },
+        {
+            id: "miercoles",
+            short: "Mié",
+            num: "9",
+            title: "Miércoles 9 de diciembre",
+            love: "TE HIPER AMO 💖",
+            tasks: [
+                { time: "08:00 – 15:30", cat: "practicas", tag: "Hospital", title: "Prácticas en el hospital", desc: "Jornada completa de prácticas." },
+                { time: "15:30 – 17:00", cat: "descanso", tag: "Comida", title: "Comida y descanso total", desc: "Desconecta después del hospital." },
+                { time: "17:00 – 18:15", cat: "quim", tag: "Química", title: "Estudio Química", desc: "Repasar lo hecho el martes, hacer ejercicios de examen y dejar listas las dudas para clase." },
+                { time: "18:15 – 18:45", cat: "bio", tag: "Biología", title: "Repaso corto Biología", desc: "Releer los esquemas del Tema 1." },
+                { time: "18:45 – 19:00", cat: "trabajo", tag: "Desplazamiento", title: "Irte a las clases", desc: "Camino a clase de química." },
+                { time: "19:00 – 20:00", cat: "trabajo", tag: "Clases", title: "Clases de Química", desc: "Resolver todas las dudas anotadas." },
+                { time: "20:00 en adelante", cat: "descanso", tag: "Libre", title: "Cena y descanso", desc: "A descansar que ha sido un día largo." }
+            ]
+        },
+        {
+            id: "jueves",
+            short: "Jue",
+            num: "10",
+            title: "Jueves 10 de diciembre",
+            love: "TE MEGA AMO 💘",
+            note: "Como no sé a qué hora exacta es el oculista te lo he puesto así y ya tú te divides ese tiempo entre ir al oculista y lo que te sobre pues estudias lo que veas que necesitas más.",
+            tasks: [
+                { time: "08:00 – 15:30", cat: "practicas", tag: "Hospital", title: "Prácticas en el hospital", desc: "Jornada de prácticas." },
+                { time: "15:30 – 16:30", cat: "descanso", tag: "Comida", title: "Comida y descanso", desc: "Comer tranquilamente." },
+                { time: "16:30 – 19:00", cat: "medico", tag: "Médico", title: "Cita Oculista", desc: "Revisión médica (y aprovechar el rato que sobre para repasar lo que más necesites)." },
+                { time: "19:00 – 19:45", cat: "mates", tag: "Matemáticas", title: "Estudio Mates", desc: "Hacer un par de ejercicios del padre con calma para no perder el hilo." },
+                { time: "19:45 – 20:30", cat: "quim", tag: "Química", title: "Repaso corto Química", desc: "Pasar en limpio o repasar lo explicado por María José el miércoles." },
+                { time: "20:30 en adelante", cat: "descanso", tag: "Libre", title: "Cena y descanso", desc: "Fin del día." }
+            ]
+        },
+        {
+            id: "viernes",
+            short: "Vie",
+            num: "11",
+            title: "Viernes 11 de diciembre",
+            love: "TE SUPER HIPER AMO 💝",
+            tasks: [
+                { time: "08:00 – 15:30", cat: "practicas", tag: "Hospital", title: "Prácticas en el hospital", desc: "Último día de prácticas de la semana." },
+                { time: "15:30 – 17:00", cat: "descanso", tag: "Comida", title: "Comida y descanso", desc: "Comida y siesta/descanso." },
+                { time: "17:00 – 18:30", cat: "quim", tag: "Química", title: "Estudio Química", desc: "Repasar los ejercicios que te mandó M.ª José y hacer ejercicios de examen." },
+                { time: "18:30 – 19:00", cat: "descanso", tag: "Descanso", title: "Merienda / Descanso", desc: "Pausa antes del último empujón." },
+                { time: "19:00 – 20:15", cat: "bio", tag: "Biología", title: "Estudio Biología: Repaso activo", desc: "Repaso activo del Tema 1: intentar explicar cada apartado sin mirar los esquemas (¡esto me lo tendrás que explicar a mí cuando sean las 20:15!)." },
+                { time: "20:30 en adelante", cat: "descanso", tag: "Planazo", title: "Libre / Peli y manta 🎬", desc: "Plan perfecto para cerrar el viernes." }
+            ]
+        },
+        {
+            id: "sabado",
+            short: "Sáb",
+            num: "12",
+            title: "Sábado 12 de diciembre",
+            love: "TE HIPER MEGA AMO 💓",
+            tasks: [
+                { time: "09:30 – 11:15", cat: "bio", tag: "Biología", title: "Estudio Biología: Consolidar", desc: "Memoriza y consolida la base del Tema 1." },
+                { time: "11:15 – 11:45", cat: "descanso", tag: "Descanso", title: "Descanso", desc: "Pausa a media mañana." },
+                { time: "11:45 – 13:00", cat: "mates", tag: "Matemáticas", title: "Estudio Mates", desc: "Terminar ejercicios pendientes de mi padre y repasa los que más te costaron en la semana." },
+                { time: "13:00 – 14:30", cat: "descanso", tag: "Comida", title: "Almuerzo temprano y prepararse", desc: "Comer con tiempo y prepararte para irte a trabajar." },
+                { time: "14:30 – 22:30", cat: "trabajo", tag: "Trabajo", title: "Trabajo", desc: "Turno de tarde-noche. ¡Mucho ánimo!" }
+            ]
+        },
+        {
+            id: "domingo",
+            short: "Dom",
+            num: "13",
+            title: "Domingo 13 de diciembre",
+            love: "TE SUPER HIPER MEGA AMO 💞",
+            tasks: [
+                { time: "10:00 – 11:30", cat: "quim", tag: "Química", title: "Estudio Química", desc: "Ejercicios y más ejercicios, y repasa los ejercicios que más te costaron durante la semana." },
+                { time: "11:30 – 12:00", cat: "descanso", tag: "Descanso", title: "Descanso", desc: "Respiro antes del repaso final." },
+                { time: "12:00 – 13:15", cat: "cruzado", tag: "Mates + Bio", title: "Estudio Mates y Biología cruzado", desc: "Repaso cruzado: 1 ejercicio de mates sin mirar y lectura rápida final del Tema 1 de biología alternando todo el rato." },
+                { time: "13:15 – 15:30", cat: "descanso", tag: "Comida", title: "Almuerzo y prepararse", desc: "Comida y preparación para el turno." },
+                { time: "15:30 – 20:00", cat: "trabajo", tag: "Trabajo", title: "Trabajo", desc: "Último turno de la semana. ¡Semana completada!" }
+            ]
+        }
+    ];
+
+    const gridRows = [
+        ["8:00 - 9:30", ["", "empty"], ["", "empty"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["", "empty"], ["", "empty"]],
+        ["9:30 - 11:30", ["Clases Mates", "trabajo"], ["Estudio Biología", "bio"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["Estudio Biología", "bio"], ["Estudio Química", "quim"]],
+        ["11:30 - 12:00", ["Descanso", "descanso"], ["Descanso", "descanso"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["Descanso", "descanso"], ["Descanso", "descanso"]],
+        ["12:00 - 13:30", ["Estudio Mates", "mates"], ["Estudio Química", "quim"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["Estudio Mates", "mates"], ["Mates y Bio cruzado", "cruzado"]],
+        ["13:30 - 14:00", ["Guiso", "descanso"], ["Comida y descanso", "descanso"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["Comer", "descanso"], ["Descanso", "descanso"]],
+        ["14:00 - 14:30", ["Guiso", "descanso"], ["Comida y descanso", "descanso"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["Irte a trabajar", "trabajo"], ["Comer", "descanso"]],
+        ["14:30 - 15:00", ["Guiso", "descanso"], ["Comida y descanso", "descanso"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["Trabajo", "trabajo"], ["Prepararte trabajo", "trabajo"]],
+        ["15:00 - 15:30", ["Guiso", "descanso"], ["Comida y descanso", "descanso"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["Prácticas", "practicas"], ["Trabajo", "trabajo"], ["Irte a trabajar", "trabajo"]],
+        ["15:30 - 16:00", ["Guiso", "descanso"], ["Comida y descanso", "descanso"], ["Comida y descanso", "descanso"], ["Comida y descanso", "descanso"], ["Comida y descanso", "descanso"], ["Trabajo", "trabajo"], ["Trabajo", "trabajo"]],
+        ["16:00 - 17:00", ["Estudio Mates", "mates"], ["Estudio Biología", "bio"], ["Comida y descanso", "descanso"], ["Comida y descanso", "descanso"], ["Comida y descanso", "descanso"], ["Trabajo", "trabajo"], ["Trabajo", "trabajo"]],
+        ["17:00 - 17:45", ["Estudio Mates", "mates"], ["Estudio Biología", "bio"], ["Estudio Química", "quim"], ["Oculista", "medico"], ["Estudio Química", "quim"], ["Trabajo", "trabajo"], ["Trabajo", "trabajo"]],
+        ["17:45 - 18:15", ["Merienda obligatoria", "descanso"], ["Merienda obligatoria", "descanso"], ["Estudio Química", "quim"], ["Oculista", "medico"], ["Estudio Química", "quim"], ["Trabajo", "trabajo"], ["Trabajo", "trabajo"]],
+        ["18:15 - 18:45", ["Estudio Biología", "bio"], ["Estudio Química", "quim"], ["Repaso Biología", "bio"], ["Oculista", "medico"], ["Merienda obligatoria", "descanso"], ["Trabajo", "trabajo"], ["Trabajo", "trabajo"]],
+        ["18:45 - 19:00", ["Estudio Biología", "bio"], ["Estudio Química", "quim"], ["Irte clases química", "trabajo"], ["Oculista", "medico"], ["Estudio Biología", "bio"], ["Trabajo", "trabajo"], ["Trabajo", "trabajo"]],
+        ["19:00 - 19:30", ["Estudio Biología", "bio"], ["Estudio Química", "quim"], ["Clases Química", "trabajo"], ["Repaso Mates (19:45)", "mates"], ["Estudio Biología", "bio"], ["Trabajo", "trabajo"], ["Trabajo", "trabajo"]],
+        ["19:30 - 20:00", ["Libre", "descanso"], ["Repaso Mates", "mates"], ["Clases Química", "trabajo"], ["Repaso Quím. (20:30)", "quim"], ["Estudio Biología", "bio"], ["Trabajo", "trabajo"], ["Trabajo", "trabajo"]],
+        ["20:00 - 22:30", ["Libre", "descanso"], ["Libre", "descanso"], ["Libre", "descanso"], ["Libre", "descanso"], ["Libre / Peli", "descanso"], ["Trabajo", "trabajo"], ["Libre", "descanso"]],
+        ["22:30 - noche", ["Libre", "descanso"], ["Libre", "descanso"], ["Libre", "descanso"], ["Libre", "descanso"], ["Libre", "descanso"], ["Libre", "descanso"], ["Libre", "descanso"]]
+    ];
+
+    let activeDayIndex = 0;
+    let completedTasks = JSON.parse(localStorage.getItem('horario_dic_7_13') || '{}');
+
+    function init() {
+        renderTabs();
+        renderDay(0);
+        renderGrid();
+    }
+
+    function renderTabs() {
+        const tabsContainer = document.getElementById('day-tabs');
+        tabsContainer.innerHTML = scheduleData.map((day, idx) => `
+            <button class="day-tab ${idx === activeDayIndex ? 'active' : ''}" onclick="selectDay(${idx})">
+                <span class="day-name">${day.short}</span>
+                <span class="day-num">${day.num}</span>
+            </button>
+        `).join('');
+    }
+
+    function selectDay(index) {
+        activeDayIndex = index;
+        renderTabs();
+        renderDay(index);
+    }
+
+    function toggleTask(dayId, taskIdx) {
+        const key = `${dayId}-${taskIdx}`;
+        completedTasks[key] = !completedTasks[key];
+        localStorage.setItem('horario_dic_7_13', JSON.stringify(completedTasks));
+        renderDay(activeDayIndex);
+    }
+
+    function renderDay(index) {
+        const day = scheduleData[index];
+        const container = document.getElementById('day-content');
+
+        const tasksHtml = day.tasks.map((task, idx) => {
+            const isDone = !!completedTasks[`${day.id}-${idx}`];
+            return `
+                <div class="task-card cat-${task.cat} ${isDone ? 'completed' : ''}">
+                    <div class="task-header">
+                        <span class="task-time">${task.time}</span>
+                        <span class="task-tag">${task.tag}</span>
+                    </div>
+                    <div class="task-title">
+                        <span>${task.title}</span>
+                        <button class="check-btn" onclick="toggleTask('${day.id}', ${idx})" title="Marcar como hecho">✓</button>
+                    </div>
+                    <div class="task-desc">${task.desc}</div>
+                </div>
+            `;
+        }).join('');
+
+        const noteHtml = day.note ? `
+            <div class="day-note">
+                <span>💡</span>
+                <div>${day.note}</div>
+            </div>
+        ` : '';
+
+        container.innerHTML = `
+            <div class="love-banner">
+                <div class="love-banner-left">
+                    <h2>${day.title}</h2>
+                </div>
+                <div class="love-pill">${day.love}</div>
+            </div>
+            <div class="timeline">
+                ${tasksHtml}
+            </div>
+            ${noteHtml}
+        `;
+    }
+
+    function renderGrid() {
+        const tbody = document.getElementById('grid-body');
+        tbody.innerHTML = gridRows.map(row => {
+            const timeCell = `<td class="time-col">${row[0]}</td>`;
+            const dayCells = row.slice(1).map(cell => `<td class="cell-${cell[1]}">${cell[0]}</td>`).join('');
+            return `<tr>${timeCell}${dayCells}</tr>`;
+        }).join('');
+    }
+
+    function switchView(view) {
+        const dailyContainer = document.getElementById('daily-container');
+        const gridContainer = document.getElementById('grid-container');
+        const dayTabs = document.getElementById('day-tabs');
+        const btnDaily = document.getElementById('btn-daily');
+        const btnGrid = document.getElementById('btn-grid');
+
+        if (view === 'daily') {
+            dailyContainer.style.display = 'block';
+            dayTabs.style.display = 'flex';
+            gridContainer.classList.remove('active');
+            btnDaily.classList.add('active');
+            btnGrid.classList.remove('active');
+        } else {
+            dailyContainer.style.display = 'none';
+            dayTabs.style.display = 'none';
+            gridContainer.classList.add('active');
+            btnGrid.classList.add('active');
+            btnDaily.classList.remove('active');
+        }
+    }
+
+    init();
+</script>
+
+</body>
+</html>
