@@ -1,6 +1,6 @@
 {
   "name": "Mi Planificación Semanal",
-  "short_name": "Mi Plan ✨",
+  "short_name": "Planning semanal",
   "description": "Planificación semanal de estudio, prácticas y trabajo",
   "start_url": "./index.html",
   "scope": "./",
